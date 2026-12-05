@@ -1,4 +1,5 @@
 import type { PortfolioUI } from "../portfolio";
+import { SectionMark } from "./SectionMark";
 
 export function CaseIntro({ ui }: { ui: PortfolioUI }) {
   return (
@@ -101,7 +102,10 @@ export function CaseOverview({ ui }: { ui: PortfolioUI }) {
       data-reveal="true"
     >
       <div>
-        <h2>{ui.t("O desafio", "The challenge")}</h2>
+        <h2>
+          <SectionMark name="challenge" />
+          {ui.t("O desafio", "The challenge")}
+        </h2>
         <p className="case-paragraph">
           {ui.t(
             "A central precisava enxergar equipamentos, agentes e manutenções no mesmo lugar. A equipe tinha de transformar esse inventário em informação útil para o operador, da consulta no mapa à priorização de uma intervenção.",
@@ -139,7 +143,10 @@ export function CaseOverview({ ui }: { ui: PortfolioUI }) {
 export function CaseModules({ ui }: { ui: PortfolioUI }) {
   return (
     <section className="module-section" id="breno-case-modules">
-      <h2>{ui.t("Como o sistema funciona", "How the system works")}</h2>
+      <h2>
+        <SectionMark name="modules" />
+        {ui.t("Como o sistema funciona", "How the system works")}
+      </h2>
       <div className="module-layout">
         <div
           className="module-map"
@@ -275,6 +282,7 @@ export function CaseScenario({ ui }: { ui: PortfolioUI }) {
     >
       <div className="case-section-heading">
         <h2 id="breno-scenario-title">
+          <SectionMark name="scenario" />
           {ui.t(
             "De um radar com falhas a uma ordem",
             "From a faulty radar to a work order",
@@ -430,6 +438,7 @@ export function CaseArchitecture({ ui }: { ui: PortfolioUI }) {
     >
       <div className="case-section-heading" data-reveal="true">
         <h2 id="breno-architecture-title">
+          <SectionMark name="architecture" />
           {ui.t("Arquitetura por dentro", "Inside the architecture")}
         </h2>
         <p className="case-paragraph">
@@ -739,6 +748,7 @@ export function CaseDecisions({ ui }: { ui: PortfolioUI }) {
       aria-labelledby="breno-decisions-title"
     >
       <h2 id="breno-decisions-title">
+        <SectionMark name="decisions" />
         {ui.t("Decisões de engenharia", "Engineering decisions")}
       </h2>
       <div className="decisions-grid">
@@ -859,7 +869,10 @@ export function CaseDecisions({ ui }: { ui: PortfolioUI }) {
 export function CaseDelivery({ ui }: { ui: PortfolioUI }) {
   return (
     <section className="case-section delivery-section" id="breno-case-delivery">
-      <h2>{ui.t("Qualidade e entrega", "Quality and delivery")}</h2>
+      <h2>
+        <SectionMark name="delivery" />
+        {ui.t("Qualidade e entrega", "Quality and delivery")}
+      </h2>
       <div className="delivery-grid">
         <article className="delivery-card test-card" data-reveal="true">
           <h3>{ui.t("Validação da equipe", "Team validation")}</h3>
@@ -968,7 +981,10 @@ export function CaseContribution({ ui }: { ui: PortfolioUI }) {
       data-reveal="true"
     >
       <div className="case-section-heading">
-        <h2>{ui.t("Minha contribuição", "My contribution")}</h2>
+        <h2>
+          <SectionMark name="contribution" />
+          {ui.t("Minha contribuição", "My contribution")}
+        </h2>
         <p className="case-paragraph">
           {ui.t(
             "Trabalhei na Cidade Preditiva, nos testes da demonstração e na publicação da API. O GitHub registra o que entrou em cada frente.",

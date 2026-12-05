@@ -1,4 +1,5 @@
 import type { PortfolioUI } from "../portfolio";
+import { SectionMark } from "./SectionMark";
 
 export function Hero({ ui }: { ui: PortfolioUI }) {
   return (
@@ -83,6 +84,7 @@ export function Profile({ ui }: { ui: PortfolioUI }) {
     >
       <div className="profile-copy" data-reveal="true">
         <h2 id="breno-about-title">
+          <SectionMark name="profile" />
           <span>{ui.t("Prazer, sou o Breno", "Hey, I'm Breno")}</span>
           <em>.</em>
         </h2>
@@ -382,6 +384,7 @@ export function Projects({ ui }: { ui: PortfolioUI }) {
     >
       <div className="catalog-heading" data-reveal="true">
         <h2 id="breno-project-title">
+          <SectionMark name="projects" />
           {ui.t("O que eu construí", "What I’ve built")}
         </h2>
         <span>{ui.t("12 projetos", "12 projects")}</span>
@@ -772,6 +775,7 @@ export function Contact({ ui }: { ui: PortfolioUI }) {
     >
       <div className="contact-copy">
         <h2 id="breno-contact-title">
+          <SectionMark name="contact" />
           {ui.t("Entre em contato", "Get in touch")}
         </h2>
         <p>

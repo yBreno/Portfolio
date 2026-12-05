@@ -2065,6 +2065,92 @@ body {
 #breno-portfolio .skip-link:focus {
   transform: none;
 }
+#breno-portfolio section[tabindex="-1"]:focus {
+  outline: none;
+}
+#breno-portfolio .section-mark {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-end: 0.34em;
+  vertical-align: 0.01em;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+  filter: drop-shadow(0 0 7px #c293ff45);
+}
+#breno-portfolio .section-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--ink-progress, 1));
+}
+#breno-portfolio .case-transition {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #352449 0%,
+    #191020 49%,
+    #0e0b15 86%
+  );
+}
+#breno-portfolio .case-transition::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(#c7a2ff18 1px, transparent 1px),
+    linear-gradient(90deg, #c7a2ff18 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse, #000 8%, transparent 74%);
+}
+#breno-portfolio .case-transition-frame {
+  position: relative;
+  display: grid;
+  width: min(84vw, 700px);
+  aspect-ratio: 3 / 1;
+  place-items: center;
+}
+#breno-portfolio .case-transition-frame::before {
+  position: absolute;
+  inset: -15% 20%;
+  border: 1px solid #caabf463;
+  border-radius: 50%;
+  content: "";
+  animation: case-orbit 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+#breno-portfolio .case-transition-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 14px 25px #0c0915c9);
+}
+@keyframes case-orbit {
+  from {
+    opacity: 0;
+    transform: scale(0.46);
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #breno-portfolio .case-transition-frame::before {
+    animation: none;
+  }
+}
 @media (max-width: 570px) {
   #breno-portfolio {
     padding: 0;

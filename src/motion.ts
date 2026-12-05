@@ -47,6 +47,38 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     const hero = surface.querySelector<HTMLElement>(".hero");
     const dial = surface.querySelector<HTMLElement>(".dial");
     const cards = surface.querySelectorAll<HTMLElement>(".project-card");
+    const marks = [...surface.querySelectorAll<SVGElement>(".section-mark")];
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    let drawingFrame = 0;
+
+    function scheduleDrawing() {
+      if (drawingFrame) return;
+      drawingFrame = requestAnimationFrame(() => {
+        drawingFrame = 0;
+        const bottom = window.innerHeight * 0.98;
+        const distance = window.innerHeight * 0.27;
+        const progress = marks.map((mark) => {
+          const { top, width } = mark.getBoundingClientRect();
+          if (!width || !motion.matches) return 1;
+          return Math.min(1, Math.max(0, (bottom - top) / distance));
+        });
+        marks.forEach((mark, index) => {
+          mark.style.setProperty("--ink-progress", progress[index].toFixed(3));
+        });
+      });
+    }
+
+    window.addEventListener("scroll", scheduleDrawing, {
+      passive: true,
+      signal: listeners.signal,
+    });
+    window.addEventListener("resize", scheduleDrawing, {
+      signal: listeners.signal,
+    });
+    motion.addEventListener("change", scheduleDrawing, {
+      signal: listeners.signal,
+    });
+    scheduleDrawing();
 
     hero?.addEventListener(
       "pointermove",
@@ -116,9 +148,23 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
 
     const visibility = new IntersectionObserver(
       (entries) => {
+        let stagger = 0;
         for (const { isIntersecting, target } of entries) {
           if (!isIntersecting) continue;
-          animateArrival(target, 16);
+          if (motion.matches) {
+            target.animate(
+              [
+                { translate: "0 34px", opacity: 0.2 },
+                { translate: "0 0", opacity: 1 },
+              ],
+              {
+                duration: 580,
+                delay: Math.min(stagger++ * 55, 165),
+                easing: "cubic-bezier(.18,.72,.24,1)",
+                fill: "backwards",
+              },
+            );
+          }
           visibility.unobserve(target);
         }
       },
@@ -128,6 +174,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
       visibility.observe(element);
 
     const selections = new MutationObserver((records) => {
+      scheduleDrawing();
       for (const { target } of records) {
         if (
           !(target instanceof HTMLElement) ||
@@ -152,6 +199,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
 
     return () => {
       listeners.abort();
+      cancelAnimationFrame(drawingFrame);
       visibility.disconnect();
       selections.disconnect();
     };

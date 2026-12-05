@@ -1,13 +1,12 @@
 import type { FocusEvent, MouseEvent, PointerEvent } from "react";
 
 export type Language = "pt" | "en";
-type ChoiceGroup = "chapter" | "game" | "module" | "scenario" | "architecture";
+type ChoiceGroup = "chapter" | "game" | "module" | "architecture";
 
 export const startChoices: Record<ChoiceGroup, string> = {
   chapter: "me",
   game: "minecraft",
   module: "predictive",
-  scenario: "signal",
   architecture: "application",
 };
 

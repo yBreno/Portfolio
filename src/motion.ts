@@ -38,6 +38,10 @@ export function animateDial(button: HTMLButtonElement) {
   );
 }
 
+function clampProgress(value: number) {
+  return Math.min(1, Math.max(0, value));
+}
+
 export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     const surface = root.current;
@@ -48,6 +52,11 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     const dial = surface.querySelector<HTMLElement>(".dial");
     const cards = surface.querySelectorAll<HTMLElement>(".project-card");
     const marks = [...surface.querySelectorAll<SVGElement>(".section-mark")];
+    const timeline = surface.querySelector(".scenario-timeline");
+    const stops = Array.from(
+      surface.querySelectorAll<HTMLElement>(".scenario-stage"),
+      (stage) => ({ stage, dot: stage.querySelector(".scenario-dot") }),
+    );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
     let drawingFrame = 0;
 
@@ -60,10 +69,34 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
         const progress = marks.map((mark) => {
           const { top, width } = mark.getBoundingClientRect();
           if (!width || !motion.matches) return 1;
-          return Math.min(1, Math.max(0, (bottom - top) / distance));
+          return clampProgress((bottom - top) / distance);
         });
+        const centers =
+          motion.matches && timeline?.getClientRects().length
+            ? stops.map(({ stage, dot }) => {
+                const { top, height } = (dot ?? stage).getBoundingClientRect();
+                return top + height / 2;
+              })
+            : [];
+
         marks.forEach((mark, index) => {
           mark.style.setProperty("--ink-progress", progress[index].toFixed(3));
+        });
+        const readingLine = window.innerHeight * 0.66;
+        centers.forEach((center, index) => {
+          const { stage } = stops[index];
+          const next = centers[index + 1];
+          const reached = readingLine >= center;
+          stage.toggleAttribute("data-reached", reached);
+          stage.toggleAttribute(
+            "data-current",
+            reached && (next === undefined || readingLine < next),
+          );
+
+          if (next !== undefined) {
+            const fill = clampProgress((readingLine - center) / (next - center));
+            stage.style.setProperty("--scenario-progress", fill.toFixed(3));
+          }
         });
       });
     }
@@ -78,6 +111,9 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     motion.addEventListener("change", scheduleDrawing, {
       signal: listeners.signal,
     });
+    const layout = new ResizeObserver(scheduleDrawing);
+    layout.observe(surface);
+    for (const { stage } of stops) layout.observe(stage);
     scheduleDrawing();
 
     hero?.addEventListener(
@@ -200,6 +236,7 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     return () => {
       listeners.abort();
       cancelAnimationFrame(drawingFrame);
+      layout.disconnect();
       visibility.disconnect();
       selections.disconnect();
     };

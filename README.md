@@ -29,8 +29,8 @@ O build valida o TypeScript e gera `dist/`. A navegação com fragmentos de URL 
 
 ## Publicar no GitHub Pages
 
-1. Revise o pull request e confira o build antes da troca.
-2. Quando a versão revisada estiver na branch `main`, selecione **GitHub Actions** em **Settings → Pages → Build and deployment → Source**.
-3. Em **Actions**, execute **Validar portfólio e publicar no Pages** pela branch `main` e confirme a abertura em `https://ybreno.github.io/Portfolio/`.
+Selecione **GitHub Actions** em **Settings → Pages → Build and deployment → Source**.
 
-Pull requests compilam o site para revisão. A publicação é manual e usa apenas `dist/`.
+Pull requests compilam o site para revisão. Depois do merge na branch `main`, acompanhe **Validar portfólio e publicar no Pages** em **Actions**. O workflow publica apenas `dist/` em `https://ybreno.github.io/Portfolio/`.
+
+Para repetir a publicação, execute o mesmo workflow manualmente pela branch `main`.

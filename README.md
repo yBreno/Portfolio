@@ -1,164 +1,36 @@
-# Portfólio — Breno Redusino
+# Portfólio Breno Redusino
 
-<p align="center">
-  <img src="assets/images/readme/demonstracao.gif" alt="Demonstração do Projeto">
-</p>
+Portfólio estático em React, TypeScript, Vite e CSS. A home, o catálogo, o contato e o estudo de caso S.E.N.T.R.A. têm versões em português e inglês.
 
----
+## Rodar no Windows
 
-## ✨ Sobre o Projeto
+Use Node.js 24 LTS ou uma versão compatível com o campo `engines` do projeto.
 
-Este projeto representa minha evolução como desenvolvedor front-end, unindo tecnologia, lógica e identidade visual em uma experiência moderna e interativa.
-
-O portfólio foi totalmente reformulado na versão **V2** com foco em:
-
-- Organização profissional de arquivos
-- Melhoria visual
-- Experiência do usuário
-- Responsividade
-- Identidade visual própria
-
-Além da apresentação dos meus projetos, o sistema também conta com páginas de autenticação utilizando JavaScript e LocalStorage para simulação de login e persistência de dados.
-
----
-
-## 🌐 Acesse o Projeto
-
-🔗 **Deploy:**  
-https://github.com/yBreno/Portfolio
-
----
-
-# 🛠️ Tecnologias Utilizadas
-
-<div align="center">
-
-| Front-end | Recursos |
-|---|---|
-| HTML5 | Estrutura semântica |
-| CSS3 | Estilização moderna |
-| JavaScript | Interatividade |
-| LocalStorage | Persistência de dados |
-| Responsive Design | Responsividade |
-| Dark/Light Mode | Personalização visual |
-
-</div>
-
----
-
-# ⚙️ Funcionalidades
-
-- ✅ Interface moderna e responsiva  
-- ✅ Sistema Dark Mode / Light Mode  
-- ✅ Navegação dinâmica  
-- ✅ Showcase de projetos pessoais  
-- ✅ Sistema de login e cadastro  
-- ✅ Persistência de dados com LocalStorage  
-- ✅ Organização modular de arquivos  
-- ✅ Design focado em UI/UX e identidade visual  
-
----
-
-# 📁 Estrutura do Projeto
-
-```txt
-PORTIFOLIO-HTML/
-│
-├── assets/
-│   │
-│   ├── css/
-│   │   └── pages/
-│   │       ├── home.css
-│   │       ├── lab.css
-│   │       ├── landingpage.css
-│   │       ├── login.css
-│   │       ├── registro.css
-│   │       └── responsiva.css
-│   │
-│   ├── images/
-│   │   ├── fotos/
-│   │   ├── projetos/
-│   │   └── readme/
-│   │
-│   └── js/
-│       ├── login.js
-│       ├── main.js
-│       └── registro.js
-│
-├── pages/
-│   ├── lab.html
-│   ├── landingpage.html
-│   ├── login.html
-│   └── registro.html
-│
-├── index.html
-└── README.md
+```powershell
+npm.cmd ci
+npm.cmd run dev
 ```
 
----
+Abra o endereço indicado pelo Vite. O site usa a base `/Portfolio/`, que corresponde ao caminho do projeto no GitHub Pages.
 
-# 🎨 Preview
+```powershell
+npm.cmd run build
+npm.cmd run preview
+```
 
-## 🏠 Página Inicial
-<img src="assets/images/readme/index.png" alt="Página Inicial">
+O build valida o TypeScript e gera `dist/`. A navegação com fragmentos de URL permite abrir o case e suas seções diretamente no Pages.
 
----
+## Organização
 
-## 🧪 Laboratório
-<img src="assets/images/readme/lab.png" alt="Laboratório">
+- `src/content/` reúne o conteúdo da home, a navegação e as seções do S.E.N.T.R.A.
+- `src/main.tsx` controla a navegação, o idioma e as seleções interativas.
+- `src/motion.ts` concentra os efeitos de movimento e respeita a preferência do sistema por movimento reduzido.
+- `obsoleto/` guarda o portfólio anterior com a estrutura de arquivos original.
 
----
+## Publicar no GitHub Pages
 
-## 🔐 Login
-<img src="assets/images/readme/login.png" alt="Tela de Login">
+1. Revise o pull request e confira o build antes da troca.
+2. Quando a versão revisada estiver na branch `main`, selecione **GitHub Actions** em **Settings → Pages → Build and deployment → Source**.
+3. Em **Actions**, execute **Validar portfólio e publicar no Pages** pela branch `main` e confirme a abertura em `https://ybreno.github.io/Portfolio/`.
 
----
-
-## 📝 Registro
-<img src="assets/images/readme/registro.png" alt="Tela de Registro">
-
----
-
-# 🧠 Aprendizados
-
-Este projeto me permitiu evoluir em:
-
-- Estruturação de projetos front-end
-- Organização de arquivos
-- Responsividade
-- UI/UX Design
-- Manipulação do DOM
-- Persistência de dados
-- Componentização visual
-- Identidade visual e branding
-- Organização semântica em HTML
-- Estrutura moderna de CSS e JavaScript
-
----
-
-# 🚀 Próximos Passos
-
-- [ ] Conectar com backend real
-- [ ] Criar integração com APIs
-- [ ] Melhorar acessibilidade
-- [ ] Adicionar animações mais avançadas
-- [ ] Evoluir partes do projeto para React
-- [ ] Criar CMS próprio para projetos
-
----
-
-# 👨‍💻 Autor
-
-## Breno Redusino
-
-<p align="center">
-  <a href="https://github.com/yBreno">GitHub</a> •
-  <a href="https://www.linkedin.com/in/ybreno/">LinkedIn</a> •
-  <a href="https://www.instagram.com/thatsmebreno/">Instagram</a>
-</p>
-
----
-
-# ⭐ Se curtir o projeto
-
-Se esse projeto te inspirou ou ajudou de alguma forma, deixa uma ⭐ no repositório! 💜
+Pull requests compilam o site para revisão. A publicação é manual e usa apenas `dist/`.

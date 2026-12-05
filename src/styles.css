@@ -354,18 +354,13 @@
 #breno-portfolio
   :is(
     .profile-section,
-    .featured,
     .site-footer,
-    .project-section,
     .case-intro,
     .case-index,
     .module-section,
     .case-section
   ) {
   padding-inline: clamp(18px, 4.5cqw, 52px);
-}
-#breno-portfolio :is(.profile-section, .project-section) {
-  scroll-margin-top: 14px;
 }
 #breno-portfolio .profile-section {
   display: grid;
@@ -733,37 +728,10 @@
   font-size: 12px;
   line-height: 1.45;
 }
-#breno-portfolio .featured {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding-block: 24px;
-  background: #20152d;
-  border-block: 1px solid var(--line);
-}
-#breno-portfolio .featured-text h2 {
-  margin-top: 5px;
-}
 #breno-portfolio .portfolio h2 {
   font: 700 clamp(23px, 3.65cqw, 39px)/1.1 var(--display);
   letter-spacing: -0.047em;
   color: var(--ink);
-}
-#breno-portfolio .featured p:not(.eyebrow) {
-  margin-top: 8px;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--muted-ink);
-  max-width: 52ch;
-}
-#breno-portfolio .feature-aside {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 5px;
-  flex: 0 1 200px;
 }
 #breno-portfolio .tech-tag {
   padding: 4px 7px;
@@ -786,192 +754,10 @@
   font-weight: 730;
   text-align: left;
 }
-#breno-portfolio .feature-aside .text-button {
-  margin-left: auto;
-}
-#breno-portfolio .project-section {
-  padding-block: clamp(26px, 4.6cqw, 45px);
-}
-#breno-portfolio .catalog-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-}
-#breno-portfolio .catalog-heading > span {
-  color: var(--dim-ink);
-  font: 12px/1.4 var(--mono);
-}
-#breno-portfolio .catalog-lead {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 9px 16px;
-  padding: 15px 17px;
-  margin-top: 17px;
-  border: 1px solid #654990;
-  border-inline-start: 2px solid var(--accent);
-  border-radius: 9px;
-  background:
-    radial-gradient(ellipse at 88% 12%, #3b255b, transparent 65%), #211631;
-}
-#breno-portfolio .catalog-lead h3 {
-  font: 700 21px/1.2 var(--display);
-  letter-spacing: -0.035em;
-}
-#breno-portfolio .catalog-lead p,
-#breno-portfolio .catalog-item p {
-  margin: 7px 0 8px;
-  color: var(--muted-ink);
-  font-size: 13px;
-  line-height: 1.5;
-}
-#breno-portfolio :is(.catalog-lead, .catalog-item) small {
-  font: 11px/1.48 var(--mono);
-  color: var(--accent);
-}
-#breno-portfolio .catalog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px 13px;
-}
-#breno-portfolio .portfolio .project-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 29px;
-  padding: 3px 0;
-  font-size: 12px;
-  font-weight: 650;
-  color: var(--project-accent, var(--accent));
-}
-#breno-portfolio .portfolio .project-source:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-#breno-portfolio .project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 17px;
-  align-items: start;
-}
-#breno-portfolio .project-card {
-  --project-accent: #c6acfc;
-  background:
-    radial-gradient(
-      ellipse at var(--spot-x, 100%) var(--spot-y, 0%),
-      color-mix(in srgb, var(--project-accent), transparent 86%),
-      transparent 59%
-    ),
-    var(--surface);
-  border: 1px solid var(--line);
-  border-inline-start: 2px solid
-    color-mix(in srgb, var(--project-accent), transparent 40%);
-  border-radius: 9px;
-  padding: 13px 15px 8px;
-  min-width: 0;
-  transition:
-    transform 0.24s var(--ease-out),
-    border-color 0.24s,
-    box-shadow 0.24s;
-}
-#breno-portfolio .card-dattebayo {
-  --project-accent: #e6b587;
-}
-#breno-portfolio .card-gameboxd {
-  --project-accent: #e5a9e6;
-}
-#breno-portfolio .card-allcount {
-  --project-accent: #a7ddc3;
-}
-#breno-portfolio .project-card:is(:hover, :focus-within) {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--project-accent), transparent 38%);
-  box-shadow: 0 6px 21px #09060d8c;
-}
-#breno-portfolio .project-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 2px 10px;
-}
 #breno-portfolio .portfolio h3 {
   color: var(--ink);
   font-size: 17px;
   font-weight: 760;
-}
-#breno-portfolio .project-card p {
-  margin: 7px 0 9px;
-  color: var(--muted-ink);
-  font-size: 13px;
-  line-height: 1.5;
-}
-#breno-portfolio
-  :is(.project-card small, .project-card summary, .project-detail a) {
-  color: var(--project-accent);
-}
-#breno-portfolio .project-card small {
-  font: 11px/1.5 var(--mono);
-}
-#breno-portfolio .project-card details {
-  margin-top: 9px;
-  border-top: 1px solid
-    color-mix(in srgb, var(--project-accent), transparent 74%);
-}
-#breno-portfolio .project-card summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 35px;
-  font-size: 12px;
-  font-weight: 650;
-  list-style: none;
-}
-#breno-portfolio .project-card summary::-webkit-details-marker {
-  display: none;
-}
-#breno-portfolio .project-card summary span[aria-hidden] {
-  font-size: 18px;
-  transition: transform 0.24s var(--ease-out);
-}
-#breno-portfolio .project-card details[open] summary span[aria-hidden] {
-  transform: rotate(45deg);
-}
-#breno-portfolio .project-detail {
-  padding-bottom: 5px;
-}
-#breno-portfolio .project-detail p {
-  margin-top: 1px;
-}
-#breno-portfolio .catalog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
-  gap: 10px;
-  margin-top: 10px;
-}
-#breno-portfolio .catalog-item {
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #191323;
-  padding: 11px 13px 13px;
-  transition:
-    background-color 0.23s,
-    border-color 0.23s,
-    transform 0.25s var(--ease-out);
-}
-#breno-portfolio .catalog-item:is(:hover, :focus-within) {
-  border-color: #8967ad;
-  background: #221733;
-  transform: translateY(-2px);
-}
-#breno-portfolio .catalog-item .project-head h3 {
-  font-size: 15px;
 }
 #breno-portfolio .contact-section {
   display: flex;
@@ -1927,21 +1713,8 @@
   #breno-portfolio .dial-control {
     width: min(100%, 159px);
   }
-  #breno-portfolio .featured {
-    display: grid;
-    gap: 12px;
-    padding-block: 18px;
-  }
-  #breno-portfolio .feature-aside {
-    justify-content: flex-start;
-  }
-  #breno-portfolio .feature-aside .text-button {
-    margin-left: 0;
-  }
   #breno-portfolio
     :is(
-      .project-grid,
-      .catalog-lead,
       .module-layout,
       .case-hero-grid,
       .case-problem,
@@ -1953,9 +1726,6 @@
   }
   #breno-portfolio .module-details {
     min-height: 130px;
-  }
-  #breno-portfolio .project-section {
-    padding-block: 22px;
   }
   #breno-portfolio .chapter-story {
     min-height: 156px;
@@ -2025,8 +1795,6 @@
   #breno-portfolio
     :is(
       .dial,
-      .project-card:is(:hover, :focus-within),
-      .catalog-item:is(:hover, :focus-within),
       .game-tile,
       .game-mark
     ) {
@@ -2185,8 +1953,6 @@ body {
       .chapter-controls button,
       .text-button,
       .signature,
-      .project-card summary,
-      .project-source,
       .chapter-links a,
       .case-index a,
       .case-link,

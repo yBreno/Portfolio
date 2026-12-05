@@ -1,4 +1,5 @@
 import type { PortfolioUI } from "../portfolio";
+import { navigation } from "../portfolio";
 
 export function SiteHeader({ ui }: { ui: PortfolioUI }) {
   return (
@@ -17,21 +18,25 @@ export function SiteHeader({ ui }: { ui: PortfolioUI }) {
         className="site-nav"
         aria-label={ui.t("Menu principal", "Main navigation")}
       >
-        <a href="#inicio" aria-current={ui.currentLink("#inicio")}>
-          {ui.t("Início", "Home")}
-        </a>
-        <a href="#breno-about" aria-current={ui.currentLink("#breno-about")}>
+        <a href={navigation.about} aria-current={ui.currentLink(navigation.about)}>
           {ui.t("Sobre mim", "About me")}
         </a>
-        <a href="#sentra" aria-current={ui.currentLink("#sentra")}>
-          S.E.N.T.R.A.
+        <a href={navigation.technologies} aria-current={ui.currentLink(navigation.technologies)}>
+          {ui.t("Tecnologias", "Tech")}
         </a>
         <a
-          href="#breno-project-list"
-          aria-current={ui.currentLink("#breno-project-list")}
+          href={navigation.projects}
+          aria-current={ui.currentLink(navigation.projects)}
         >
           {ui.t("Projetos", "Projects")}
         </a>
+        <a href={navigation.credentials} aria-current={ui.currentLink(navigation.credentials)}>
+          {ui.t("Certificações", "Credentials")}
+        </a>
+        <a href={navigation.contact} aria-current={ui.currentLink(navigation.contact)}>
+          {ui.t("Contato", "Contact")}
+        </a>
+        {ui.isCase && <a href={navigation.case} aria-current="page">S.E.N.T.R.A.</a>}
       </nav>
       <div className="langs" role="group" aria-label="Idioma / Language">
         <button

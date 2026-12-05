@@ -1,7 +1,10 @@
 import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { SiteHeader, SiteFooter } from "./content/SiteChrome";
-import { Hero, Profile, Featured, Projects, Contact } from "./content/Home";
+import { Hero, Profile, Contact } from "./content/Home";
+import { Technologies } from "./content/Technologies";
+import { Projects } from "./content/Projects";
+import { Credentials } from "./content/Career";
 import {
   CaseIntro,
   CaseOverview,
@@ -23,6 +26,8 @@ import {
 } from "./portfolio";
 import type { Language, PortfolioUI } from "./portfolio";
 import "./styles.css";
+import "lenis/dist/lenis.css";
+import "./home.css";
 
 type Group = keyof typeof startChoices;
 type Inspection = { group: Group; value: string; announce: boolean };
@@ -114,7 +119,8 @@ function App() {
   };
 
   return (
-    <div id="breno-portfolio" ref={root} onClick={navigate}>
+    <div id="breno-portfolio" data-view={isCase ? "case" : "home"} ref={root} onClick={navigate}>
+
       <div
         className="case-transition"
         ref={curtain}
@@ -141,8 +147,10 @@ function App() {
         <main id="inicio" className="screen" hidden={isCase} tabIndex={-1}>
           <Hero ui={ui} />
           <Profile ui={ui} />
-          <Featured ui={ui} />
+          <Technologies ui={ui} />
+
           <Projects ui={ui} />
+          <Credentials ui={ui} />
           <Contact ui={ui} />
         </main>
         <main

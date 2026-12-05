@@ -13,7 +13,10 @@ export const startChoices: Record<ChoiceGroup, string> = {
 export const navigation = {
   home: "#inicio",
   about: "#breno-about",
+  technologies: "#tecnologias",
   projects: "#breno-project-list",
+  credentials: "#certificacoes",
+  contact: "#contato",
   case: "#sentra",
 };
 

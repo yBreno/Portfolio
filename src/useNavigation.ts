@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { allowsMotion } from "./motion";
+import { allowsMotion, scrollWithMotion } from "./motion";
 import { isCaseHash, navigation, readHash } from "./portfolio";
 
 type Mode = "initial" | "smooth" | "instant" | "skip";
@@ -62,9 +62,9 @@ export function useNavigation() {
       mode !== "skip" &&
       (hash === navigation.home || hash === navigation.case)
     ) {
-      window.scrollTo({ top: 0, behavior });
+      if (!scrollWithMotion(0, behavior === "instant")) window.scrollTo({ top: 0, behavior });
     } else {
-      target.scrollIntoView({ block: "start", behavior });
+      if (!scrollWithMotion(target, behavior === "instant")) target.scrollIntoView({ block: "start", behavior });
     }
   }, [location]);
 

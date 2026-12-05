@@ -1,5 +1,15 @@
 import { useEffect } from "react";
 import type { RefObject } from "react";
+import Lenis from "lenis";
+
+let smoothScroll: Lenis | undefined;
+
+export function scrollWithMotion(target: number | HTMLElement, instant: boolean) {
+  if (!smoothScroll) return false;
+  if (instant) smoothScroll.resize();
+  smoothScroll.scrollTo(target, { immediate: instant });
+  return true;
+}
 
 export function allowsMotion() {
   return matchMedia("(prefers-reduced-motion: no-preference)").matches;
@@ -50,7 +60,6 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     const finePointer = matchMedia("(pointer: fine)");
     const hero = surface.querySelector<HTMLElement>(".hero");
     const dial = surface.querySelector<HTMLElement>(".dial");
-    const cards = surface.querySelectorAll<HTMLElement>(".project-card");
     const marks = [...surface.querySelectorAll<SVGElement>(".section-mark")];
     const timeline = surface.querySelector(".scenario-timeline");
     const stops = Array.from(
@@ -58,7 +67,20 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
       (stage) => ({ stage, dot: stage.querySelector(".scenario-dot") }),
     );
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const desktop = matchMedia("(hover: hover) and (pointer: fine)");
     let drawingFrame = 0;
+
+    function updateSmoothScrolling() {
+      smoothScroll?.destroy();
+      smoothScroll = motion.matches && desktop.matches
+        ? new Lenis({ autoRaf: true, smoothWheel: true, lerp: 0.105 })
+        : undefined;
+    }
+
+    for (const preference of [motion, desktop]) {
+      preference.addEventListener("change", updateSmoothScrolling, { signal: listeners.signal });
+    }
+    updateSmoothScrolling();
 
     function scheduleDrawing() {
       if (drawingFrame) return;
@@ -127,6 +149,8 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
         )
           return;
         const rect = hero.getBoundingClientRect();
+        hero.style.setProperty("--light-x", `${(event.clientX - rect.left) / rect.width * 100}%`);
+        hero.style.setProperty("--light-y", `${(event.clientY - rect.top) / rect.height * 100}%`);
         dial.style.setProperty(
           "--shift-x",
           `${((event.clientX - rect.left) / rect.width - 0.5) * 28}px`,
@@ -141,54 +165,32 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
     hero?.addEventListener(
       "pointerleave",
       () => {
+        hero.style.removeProperty("--light-x");
+        hero.style.removeProperty("--light-y");
         dial?.style.removeProperty("--shift-x");
         dial?.style.removeProperty("--shift-y");
       },
       { signal: listeners.signal },
     );
 
-    for (const card of cards) {
-      card.addEventListener(
-        "pointermove",
-        (event) => {
-          if (
-            !finePointer.matches ||
-            event.pointerType !== "mouse" ||
-            !allowsMotion()
-          )
-            return;
-          const rect = card.getBoundingClientRect();
-          card.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-          card.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-        },
-        { signal: listeners.signal },
-      );
-      card.addEventListener(
-        "pointerleave",
-        () => {
-          card.style.removeProperty("--spot-x");
-          card.style.removeProperty("--spot-y");
-        },
-        { signal: listeners.signal },
-      );
-      const panel = card.querySelector(".project-detail");
-      const details = card.querySelector("details");
-      details?.addEventListener(
-        "toggle",
-        () => {
-          if (details.open && panel) animateArrival(panel, 7, 285);
-        },
-        { signal: listeners.signal },
-      );
-    }
+    const floating = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries)
+        target.toggleAttribute("data-in-view", isIntersecting);
+    }, { threshold: 0.18 });
+    if (hero) floating.observe(hero);
+    for (const card of surface.querySelectorAll(".technology-card")) floating.observe(card);
 
     const visibility = new IntersectionObserver(
       (entries) => {
         let stagger = 0;
-        for (const { isIntersecting, target } of entries) {
-          if (!isIntersecting) continue;
-          if (motion.matches) {
-            target.animate(
+        for (const { isIntersecting, target, boundingClientRect } of entries) {
+          if (!isIntersecting) {
+            if (boundingClientRect.top >= window.innerHeight * 0.9)
+              target.removeAttribute("data-revealed");
+            continue;
+          }
+          if (motion.matches && !target.hasAttribute("data-revealed")) {
+            const animation = target.animate(
               [
                 { translate: "0 34px", opacity: 0.2 },
                 { translate: "0 0", opacity: 1 },
@@ -200,8 +202,9 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
                 fill: "backwards",
               },
             );
+            animation.id = "portfolio-reveal";
           }
-          visibility.unobserve(target);
+          target.setAttribute("data-revealed", "");
         }
       },
       { threshold: 0.15 },
@@ -235,8 +238,11 @@ export function usePortfolioMotion(root: RefObject<HTMLDivElement | null>) {
 
     return () => {
       listeners.abort();
+      smoothScroll?.destroy();
+      smoothScroll = undefined;
       cancelAnimationFrame(drawingFrame);
       layout.disconnect();
+      floating.disconnect();
       visibility.disconnect();
       selections.disconnect();
     };

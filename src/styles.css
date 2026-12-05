@@ -1341,102 +1341,135 @@
   background:
     radial-gradient(ellipse at 10% 20%, #29203f, transparent 60%), #14101d;
 }
-#breno-portfolio .scenario-explorer {
-  --stage: 0;
-  margin-top: 17px;
-  border: 1px solid #60447a;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #1e152a;
-}
-#breno-portfolio .scenario-explorer[data-showing="analysis"] {
-  --stage: 0.333;
-}
-#breno-portfolio .scenario-explorer[data-showing="recommendation"] {
-  --stage: 0.667;
-}
-#breno-portfolio .scenario-explorer[data-showing="order"] {
-  --stage: 1;
-}
-#breno-portfolio .scenario-route {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  padding: 10px 4px;
-  background: #281b3a;
-}
-#breno-portfolio .scenario-route::before,
-#breno-portfolio .scenario-route::after {
-  content: "";
-  position: absolute;
-  top: 29px;
-  left: 12.7%;
-  right: 12.7%;
-  height: 2px;
-  background: #69518c;
-}
-#breno-portfolio .scenario-route::after {
-  background: var(--accent);
-  transform: scaleX(var(--stage));
-  transform-origin: left center;
-  transition: transform 0.4s var(--ease-out);
-}
-#breno-portfolio .scenario-step {
-  position: relative;
-  z-index: 1;
+#breno-portfolio .scenario-jump {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 15px 20px;
+}
+#breno-portfolio .portfolio .scenario-jump a {
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 59px;
-  padding: 10px 3px 7px;
+  min-height: 32px;
+  padding: 4px 9px;
   color: var(--muted-ink);
-  background: transparent;
-  border: 0;
-  border-radius: 5px;
+  background: #271b37;
+  border: 1px solid #514066;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 650;
-  overflow-wrap: anywhere;
+}
+#breno-portfolio .portfolio .scenario-jump a:is(:hover, [aria-current]) {
+  color: var(--ink);
+  border-color: #a783d2;
+  background: #35234c;
+}
+#breno-portfolio .scenario-timeline {
+  --scenario-gap: 14px;
+  --scenario-rail-x: 12px;
+  --scenario-stop-y: 27px;
+  --scenario-dot-size: 14px;
+  display: grid;
+  gap: var(--scenario-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#breno-portfolio .scenario-stage {
+  position: relative;
+  min-width: 0;
+  padding-inline-start: 34px;
+}
+#breno-portfolio .scenario-stage:not(:last-child)::before,
+#breno-portfolio .scenario-stage:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--scenario-stop-y);
+  inset-inline-start: calc(var(--scenario-rail-x) - 1px);
+  inline-size: 2px;
+  block-size: calc(100% + var(--scenario-gap));
+  background: #514166;
+  pointer-events: none;
+}
+#breno-portfolio .scenario-stage:not(:last-child)::after {
+  background: #c4a5ff;
+  box-shadow: 0 0 8px #b98dfc9c;
+  transform-origin: center top;
 }
 #breno-portfolio .scenario-dot {
-  width: 19px;
-  height: 19px;
-  flex: 0 0 auto;
-  border: 2px solid #b098cc;
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--scenario-stop-y) - var(--scenario-dot-size) / 2);
+  inset-inline-start: calc(var(--scenario-rail-x) - var(--scenario-dot-size) / 2);
+  inline-size: var(--scenario-dot-size);
+  block-size: var(--scenario-dot-size);
+  border: 2px solid #e2d0ff;
   border-radius: 50%;
-  background: #2e2143;
-  transition:
-    background-color 0.22s,
-    box-shadow 0.25s,
-    transform 0.25s var(--ease-out);
-}
-#breno-portfolio
-  .scenario-step:is([aria-pressed="true"], [data-inspected="true"])
-  .scenario-dot {
   background: var(--accent);
-  border-color: #e9d9ff;
-  box-shadow: 0 0 12px #c497ff7f;
-  transform: scale(1.08);
+  transition:
+    background-color 0.18s,
+    border-color 0.18s,
+    box-shadow 0.22s;
 }
-#breno-portfolio
-  .scenario-step:is([aria-pressed="true"], [data-inspected="true"]) {
-  color: var(--ink);
-}
-#breno-portfolio .scenario-notes {
+#breno-portfolio .scenario-note {
   display: grid;
+  gap: 9px;
   align-items: center;
-  min-height: 113px;
-  padding: 13px 16px 17px;
+  min-height: 106px;
+  padding: 14px clamp(13px, 2.4cqw, 25px);
+  border: 1px solid #4f3c63;
+  border-radius: 9px;
+  background: linear-gradient(108deg, #2b1e3d, #1e152a 68%);
+  transition:
+    border-color 0.22s,
+    box-shadow 0.22s;
+}
+#breno-portfolio .scenario-note:is(:hover, :focus-within),
+#breno-portfolio .scenario-stage:focus-visible .scenario-note {
+  border-color: #8e6bb2;
+}
+#breno-portfolio .scenario-note header {
+  display: grid;
+  gap: 5px;
+}
+#breno-portfolio .scenario-label {
+  color: #d6bdff;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #breno-portfolio .scenario-stage:not(:last-child)::after {
+    transform: scaleY(var(--scenario-progress, 0));
+  }
+  #breno-portfolio .scenario-stage:not([data-reached]) .scenario-dot {
+    border-color: #9b83b9;
+    background: #21172f;
+  }
+  #breno-portfolio .scenario-stage[data-current] .scenario-dot {
+    box-shadow:
+      0 0 0 4px #bf9cff36,
+      0 0 14px #c397ffb0;
+  }
+  #breno-portfolio .scenario-stage[data-current] .scenario-note {
+    border-color: #a783d2;
+    box-shadow: 0 0 23px #b98dfc1e;
+  }
 }
 #breno-portfolio
-  :is(.scenario-notes, .arch-notes, .contribution-grid, .decisions-grid)
+  :is(.arch-notes, .contribution-grid, .decisions-grid)
   article
-  p {
+  p,
+#breno-portfolio .scenario-note p {
   color: var(--muted-ink);
   font-size: 13px;
   line-height: 1.58;
   margin-top: 7px;
+}
+#breno-portfolio .scenario-note p {
+  margin-top: 0;
 }
 #breno-portfolio .architecture-section {
   border-block: 1px solid var(--line);
@@ -1814,6 +1847,10 @@
   color: var(--accent);
 }
 @container portfolio (min-width: 690px) {
+  #breno-portfolio .scenario-note {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(15px, 3.4cqw, 38px);
+  }
   #breno-portfolio .module-map {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
@@ -1936,32 +1973,12 @@
   #breno-portfolio .case-problem .problem-answer {
     align-self: start;
   }
-  #breno-portfolio .scenario-route {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 6px 11px;
+  #breno-portfolio .scenario-timeline {
+    --scenario-rail-x: 8px;
+    --scenario-dot-size: 12px;
   }
-  #breno-portfolio .scenario-step {
-    flex-direction: row;
-    padding: 6px 4px;
-    gap: 10px;
-    min-height: 37px;
-  }
-  #breno-portfolio .scenario-route::before,
-  #breno-portfolio .scenario-route::after {
-    left: 24px;
-    right: auto;
-    top: 23px;
-    bottom: 23px;
-    width: 2px;
-    height: auto;
-  }
-  #breno-portfolio .scenario-route::after {
-    transform: scaleY(var(--stage));
-    transform-origin: center top;
-  }
-  #breno-portfolio .scenario-dot {
-    width: 19px;
-    height: 19px;
+  #breno-portfolio .scenario-stage {
+    padding-inline-start: 23px;
   }
   #breno-portfolio .deploy-chain {
     grid-template-columns: minmax(0, 1fr);
@@ -2011,8 +2028,7 @@
       .project-card:is(:hover, :focus-within),
       .catalog-item:is(:hover, :focus-within),
       .game-tile,
-      .game-mark,
-      .scenario-dot
+      .game-mark
     ) {
     transform: none !important;
   }
@@ -2065,6 +2081,92 @@ body {
 #breno-portfolio .skip-link:focus {
   transform: none;
 }
+#breno-portfolio section[tabindex="-1"]:focus {
+  outline: none;
+}
+#breno-portfolio .section-mark {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-inline-end: 0.34em;
+  vertical-align: 0.01em;
+  color: var(--accent);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.55;
+  filter: drop-shadow(0 0 7px #c293ff45);
+}
+#breno-portfolio .section-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--ink-progress, 1));
+}
+#breno-portfolio .case-transition {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at center,
+    #352449 0%,
+    #191020 49%,
+    #0e0b15 86%
+  );
+}
+#breno-portfolio .case-transition::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(#c7a2ff18 1px, transparent 1px),
+    linear-gradient(90deg, #c7a2ff18 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse, #000 8%, transparent 74%);
+}
+#breno-portfolio .case-transition-frame {
+  position: relative;
+  display: grid;
+  width: min(84vw, 700px);
+  aspect-ratio: 3 / 1;
+  place-items: center;
+}
+#breno-portfolio .case-transition-frame::before {
+  position: absolute;
+  inset: -15% 20%;
+  border: 1px solid #caabf463;
+  border-radius: 50%;
+  content: "";
+  animation: case-orbit 620ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+#breno-portfolio .case-transition-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 14px 25px #0c0915c9);
+}
+@keyframes case-orbit {
+  from {
+    opacity: 0;
+    transform: scale(0.46);
+  }
+  to {
+    opacity: 0.6;
+    transform: scale(1.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #breno-portfolio .case-transition-frame::before {
+    animation: none;
+  }
+}
 @media (max-width: 570px) {
   #breno-portfolio {
     padding: 0;
@@ -2075,6 +2177,7 @@ body {
   }
 }
 @media (pointer: coarse) {
+  #breno-portfolio .portfolio .scenario-jump a,
   #breno-portfolio
     :is(
       .site-nav a,
@@ -2086,7 +2189,6 @@ body {
       .project-source,
       .chapter-links a,
       .case-index a,
-      .scenario-step,
       .case-link,
       .case-team a,
       .site-footer a

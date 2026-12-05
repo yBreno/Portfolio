@@ -1,10 +1,4 @@
-import {
-  StrictMode,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { StrictMode, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { SiteHeader, SiteFooter } from "./content/SiteChrome";
 import { Hero, Profile, Featured, Projects, Contact } from "./content/Home";
@@ -18,11 +12,12 @@ import {
   CaseDelivery,
   CaseContribution,
 } from "./content/Sentra";
-import { allowsMotion, animateDial, usePortfolioMotion } from "./motion";
+import { animateDial, usePortfolioMotion } from "./motion";
+import { useNavigation } from "./useNavigation";
+import sentraLogo from "./assets/sentra-transition.png";
 import {
   isCaseHash,
   navigation,
-  readHash,
   readLanguage,
   startChoices,
 } from "./portfolio";
@@ -34,9 +29,8 @@ type Inspection = { group: Group; value: string; announce: boolean };
 
 function App() {
   const root = useRef<HTMLDivElement>(null);
-  const initialNavigation = useRef(true);
   const [language, setLanguage] = useState(readLanguage);
-  const [hash, setHash] = useState(readHash);
+  const { hash, curtain, mark, openingCase, navigate } = useNavigation();
   const [chosen, setChosen] = useState(startChoices);
   const [inspection, setInspection] = useState<Inspection | null>(null);
   const [calibrated, setCalibrated] = useState(false);
@@ -48,34 +42,7 @@ function App() {
     setInspection((current) => (current?.group === group ? null : current));
 
   usePortfolioMotion(root);
-  useEffect(() => {
-    const updateHash = () => {
-      setInspection(null);
-      setHash(readHash());
-    };
-    window.addEventListener("hashchange", updateHash);
-    return () => window.removeEventListener("hashchange", updateHash);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (initialNavigation.current && !window.location.hash) {
-      initialNavigation.current = false;
-      return;
-    }
-    initialNavigation.current = false;
-    const target = document.getElementById(hash.slice(1));
-    if (!target) return;
-    const isPage = hash === navigation.home || hash === navigation.case;
-    if (isPage) {
-      target.focus({ preventScroll: true });
-      window.scrollTo({ top: 0, behavior: "auto" });
-    } else {
-      target.scrollIntoView({
-        block: "start",
-        behavior: allowsMotion() ? "smooth" : "auto",
-      });
-    }
-  }, [hash]);
+  useEffect(() => setInspection(null), [hash]);
 
   useEffect(() => {
     document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
@@ -147,7 +114,22 @@ function App() {
   };
 
   return (
-    <div id="breno-portfolio" ref={root}>
+    <div id="breno-portfolio" ref={root} onClick={navigate}>
+      <div
+        className="case-transition"
+        ref={curtain}
+        hidden={!openingCase}
+        aria-hidden="true"
+      >
+        <div className="case-transition-frame">
+          <img
+            ref={mark}
+            src={sentraLogo}
+            alt=""
+            className="case-transition-logo"
+          />
+        </div>
+      </div>
       <a
         className="skip-link"
         href={isCase ? navigation.case : navigation.home}

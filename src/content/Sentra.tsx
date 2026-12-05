@@ -1,4 +1,5 @@
 import type { PortfolioUI } from "../portfolio";
+import { SectionMark } from "./SectionMark";
 
 export function CaseIntro({ ui }: { ui: PortfolioUI }) {
   return (
@@ -71,6 +72,12 @@ export function CaseIntro({ ui }: { ui: PortfolioUI }) {
           {ui.t("Módulos", "Modules")}
         </a>
         <a
+          href="#breno-case-scenario"
+          aria-current={ui.currentLink("#breno-case-scenario")}
+        >
+          {ui.t("Fluxo", "Workflow")}
+        </a>
+        <a
           href="#breno-case-architecture"
           aria-current={ui.currentLink("#breno-case-architecture")}
         >
@@ -101,7 +108,10 @@ export function CaseOverview({ ui }: { ui: PortfolioUI }) {
       data-reveal="true"
     >
       <div>
-        <h2>{ui.t("O desafio", "The challenge")}</h2>
+        <h2>
+          <SectionMark name="challenge" />
+          {ui.t("O desafio", "The challenge")}
+        </h2>
         <p className="case-paragraph">
           {ui.t(
             "A central precisava enxergar equipamentos, agentes e manutenções no mesmo lugar. A equipe tinha de transformar esse inventário em informação útil para o operador, da consulta no mapa à priorização de uma intervenção.",
@@ -139,7 +149,10 @@ export function CaseOverview({ ui }: { ui: PortfolioUI }) {
 export function CaseModules({ ui }: { ui: PortfolioUI }) {
   return (
     <section className="module-section" id="breno-case-modules">
-      <h2>{ui.t("Como o sistema funciona", "How the system works")}</h2>
+      <h2>
+        <SectionMark name="modules" />
+        {ui.t("Como o sistema funciona", "How the system works")}
+      </h2>
       <div className="module-layout">
         <div
           className="module-map"
@@ -266,15 +279,64 @@ export function CaseModules({ ui }: { ui: PortfolioUI }) {
   );
 }
 
+const scenarioSteps = [
+  {
+    id: "history",
+    label: ["Histórico", "History"],
+    title: [
+      "A central identifica a falha",
+      "The operations center identifies the fault",
+    ],
+    description: [
+      "Um radar de uma avenida apresenta outra falha. A central consulta o registro no painel, localiza o equipamento no mapa e verifica seu histórico.",
+      "A speed camera on an avenue fails again. The operations center checks the record on the dashboard, locates the equipment on the map and reviews its history.",
+    ],
+  },
+  {
+    id: "analysis",
+    label: ["Análise", "Analysis"],
+    title: ["O radar ganha prioridade", "The camera is given higher priority"],
+    description: [
+      "Como as falhas se repetiram, o radar sobe na lista de prioridades. O sistema mostra ao operador quais ocorrências influenciaram essa classificação.",
+      "The recurring faults move the camera up the priority list. The system shows the operator which incidents influenced the ranking.",
+    ],
+  },
+  {
+    id: "recommendation",
+    label: ["Recomendação", "Recommendation"],
+    title: [
+      "O sistema recomenda uma inspeção",
+      "The system recommends an inspection",
+    ],
+    description: [
+      "O sistema recomenda uma inspeção preventiva no radar. O gerente de operações analisa o histórico e decide se aprova a manutenção.",
+      "The system recommends a preventive inspection of the camera. The operations manager reviews its history and decides whether to approve maintenance.",
+    ],
+  },
+  {
+    id: "order",
+    label: ["Ordem", "Work order"],
+    title: [
+      "O sistema abre a ordem de manutenção",
+      "The system opens a maintenance order",
+    ],
+    description: [
+      "Com a aprovação, o sistema abre uma ordem de manutenção para o radar e registra a decisão. Se já houver uma ordem pendente para o mesmo equipamento, o sistema evita a duplicação.",
+      "Once approved, the system opens a maintenance order for the camera and records the decision. If the equipment already has a pending order, the system avoids creating a duplicate.",
+    ],
+  },
+] as const;
+
 export function CaseScenario({ ui }: { ui: PortfolioUI }) {
   return (
     <section
       className="case-section scenario-section"
+      id="breno-case-scenario"
       aria-labelledby="breno-scenario-title"
-      data-reveal="true"
     >
-      <div className="case-section-heading">
+      <div className="case-section-heading" data-reveal="true">
         <h2 id="breno-scenario-title">
+          <SectionMark name="scenario" />
           {ui.t(
             "De um radar com falhas a uma ordem",
             "From a faulty radar to a work order",
@@ -287,136 +349,37 @@ export function CaseScenario({ ui }: { ui: PortfolioUI }) {
           )}
         </p>
       </div>
-      <div
-        className="scenario-explorer"
-        data-explorer="scenario"
-        {...ui.explorer("scenario")}
+      <nav
+        className="scenario-jump"
+        aria-label={ui.t("Ir para uma etapa", "Jump to a step")}
       >
-        <div
-          className="scenario-route"
-          role="group"
-          aria-label={ui.t("Etapas da recomendação", "Recommendation steps")}
-        >
-          <button
-            className="scenario-step"
-            type="button"
-            data-choice="signal"
-            aria-controls="breno-signal"
-            {...ui.choice("scenario", "signal", true)}
+        {scenarioSteps.map(({ id, label }) => {
+          const href = `#breno-case-scenario-${id}`;
+          return (
+            <a key={id} href={href} aria-current={ui.currentLink(href)}>
+              {ui.t(label[0], label[1])}
+            </a>
+          );
+        })}
+      </nav>
+      <ol className="scenario-timeline" role="list">
+        {scenarioSteps.map(({ id, label, title, description }) => (
+          <li
+            key={id}
+            id={`breno-case-scenario-${id}`}
+            className="scenario-stage"
           >
             <span className="scenario-dot" aria-hidden="true"></span>
-            <span>{ui.t("Histórico", "History")}</span>
-          </button>
-          <button
-            className="scenario-step"
-            type="button"
-            data-choice="analysis"
-            aria-controls="breno-analysis"
-            {...ui.choice("scenario", "analysis", true)}
-          >
-            <span className="scenario-dot" aria-hidden="true"></span>
-            <span>{ui.t("Análise", "Analysis")}</span>
-          </button>
-          <button
-            className="scenario-step"
-            type="button"
-            data-choice="recommendation"
-            aria-controls="breno-recommendation"
-            {...ui.choice("scenario", "recommendation", true)}
-          >
-            <span className="scenario-dot" aria-hidden="true"></span>
-            <span>{ui.t("Recomendação", "Recommendation")}</span>
-          </button>
-          <button
-            className="scenario-step"
-            type="button"
-            data-choice="order"
-            aria-controls="breno-order"
-            {...ui.choice("scenario", "order", true)}
-          >
-            <span className="scenario-dot" aria-hidden="true"></span>
-            <span>{ui.t("Ordem", "Work order")}</span>
-          </button>
-        </div>
-        <div
-          className="scenario-notes"
-          data-explorer-notes="true"
-          aria-live={ui.live("scenario")}
-        >
-          <article
-            id="breno-signal"
-            data-detail="signal"
-            hidden={ui.shown("scenario") !== "signal"}
-          >
-            <h3>
-              {ui.t(
-                "A central identifica a falha",
-                "The operations center identifies the fault",
-              )}
-            </h3>
-            <p>
-              {ui.t(
-                "Um radar de uma avenida apresenta outra falha. A central consulta o registro no painel, localiza o equipamento no mapa e verifica seu histórico.",
-                "A speed camera on an avenue fails again. The operations center checks the record on the dashboard, locates the equipment on the map and reviews its history.",
-              )}
-            </p>
-          </article>
-          <article
-            id="breno-analysis"
-            data-detail="analysis"
-            hidden={ui.shown("scenario") !== "analysis"}
-          >
-            <h3>
-              {ui.t(
-                "O radar ganha prioridade",
-                "The camera is given higher priority",
-              )}
-            </h3>
-            <p>
-              {ui.t(
-                "Como as falhas se repetiram, o radar sobe na lista de prioridades. O sistema mostra ao operador quais ocorrências influenciaram essa classificação.",
-                "The recurring faults move the camera up the priority list. The system shows the operator which incidents influenced the ranking.",
-              )}
-            </p>
-          </article>
-          <article
-            id="breno-recommendation"
-            data-detail="recommendation"
-            hidden={ui.shown("scenario") !== "recommendation"}
-          >
-            <h3>
-              {ui.t(
-                "O sistema recomenda uma inspeção",
-                "The system recommends an inspection",
-              )}
-            </h3>
-            <p>
-              {ui.t(
-                "O sistema recomenda uma inspeção preventiva no radar. O gerente de operações analisa o histórico e decide se aprova a manutenção.",
-                "The system recommends a preventive inspection of the camera. The operations manager reviews its history and decides whether to approve maintenance.",
-              )}
-            </p>
-          </article>
-          <article
-            id="breno-order"
-            data-detail="order"
-            hidden={ui.shown("scenario") !== "order"}
-          >
-            <h3>
-              {ui.t(
-                "O sistema abre a ordem de manutenção",
-                "The system opens a maintenance order",
-              )}
-            </h3>
-            <p>
-              {ui.t(
-                "Com a aprovação, o sistema abre uma ordem de manutenção para o radar e registra a decisão. Se já houver uma ordem pendente para o mesmo equipamento, o sistema evita a duplicação.",
-                "Once approved, the system opens a maintenance order for the camera and records the decision. If the equipment already has a pending order, the system avoids creating a duplicate.",
-              )}
-            </p>
-          </article>
-        </div>
-      </div>
+            <article className="scenario-note">
+              <header>
+                <span className="scenario-label">{ui.t(label[0], label[1])}</span>
+                <h3>{ui.t(title[0], title[1])}</h3>
+              </header>
+              <p>{ui.t(description[0], description[1])}</p>
+            </article>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
@@ -430,6 +393,7 @@ export function CaseArchitecture({ ui }: { ui: PortfolioUI }) {
     >
       <div className="case-section-heading" data-reveal="true">
         <h2 id="breno-architecture-title">
+          <SectionMark name="architecture" />
           {ui.t("Arquitetura por dentro", "Inside the architecture")}
         </h2>
         <p className="case-paragraph">
@@ -739,6 +703,7 @@ export function CaseDecisions({ ui }: { ui: PortfolioUI }) {
       aria-labelledby="breno-decisions-title"
     >
       <h2 id="breno-decisions-title">
+        <SectionMark name="decisions" />
         {ui.t("Decisões de engenharia", "Engineering decisions")}
       </h2>
       <div className="decisions-grid">
@@ -859,7 +824,10 @@ export function CaseDecisions({ ui }: { ui: PortfolioUI }) {
 export function CaseDelivery({ ui }: { ui: PortfolioUI }) {
   return (
     <section className="case-section delivery-section" id="breno-case-delivery">
-      <h2>{ui.t("Qualidade e entrega", "Quality and delivery")}</h2>
+      <h2>
+        <SectionMark name="delivery" />
+        {ui.t("Qualidade e entrega", "Quality and delivery")}
+      </h2>
       <div className="delivery-grid">
         <article className="delivery-card test-card" data-reveal="true">
           <h3>{ui.t("Validação da equipe", "Team validation")}</h3>
@@ -968,7 +936,10 @@ export function CaseContribution({ ui }: { ui: PortfolioUI }) {
       data-reveal="true"
     >
       <div className="case-section-heading">
-        <h2>{ui.t("Minha contribuição", "My contribution")}</h2>
+        <h2>
+          <SectionMark name="contribution" />
+          {ui.t("Minha contribuição", "My contribution")}
+        </h2>
         <p className="case-paragraph">
           {ui.t(
             "Trabalhei na Cidade Preditiva, nos testes da demonstração e na publicação da API. O GitHub registra o que entrou em cada frente.",

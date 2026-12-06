@@ -12,28 +12,28 @@ const projects = [
   {
     id: "irminsul", name: "Irminsul", repo: "Irminsul", cover: irminsulCover, icon: Code2,
     kind: ["API REST", "REST API"],
-    image: ["Diagrama da API de personagens com a rota GET /characters", "Character API diagram featuring GET /characters"],
+    image: ["Conceito da enciclopédia Irminsul com a lista de personagens de Teyvat e a ficha da Nahida", "Irminsul encyclopedia concept with the Teyvat character list and Nahida’s profile"],
     text: ["Uma API de Genshin Impact que importa, valida e organiza dados de personagens. Estruturei o back-end com Clean Architecture.", "A Genshin Impact API that imports, validates and organizes character data. I structured the backend using Clean Architecture."],
     tools: ["csharp", "aspnet", "efcore", "sqlserver", "swagger"],
   },
   {
     id: "gameboxd", name: "GameBoxd", repo: "GameBoxd", cover: gameboxdCover, icon: Gamepad2,
     kind: ["Aplicação web", "Web application"],
-    image: ["Interface original do catálogo GameBoxd", "Original GameBoxd catalog interface"],
+    image: ["Painel do GameBoxd com atividade recente, avaliações e a página de Genshin Impact", "GameBoxd dashboard with recent activity, ratings and the Genshin Impact page"],
     text: ["Um catálogo pra registrar o que você jogou, avaliar e acompanhar suas estatísticas. Feito em dupla, com capas e dados da RAWG.", "A catalog for logging what you play, rating games and following your stats. Built as a pair with cover art and data from RAWG."],
     tools: ["python", "flask", "sqlite"],
   },
   {
     id: "dattebayo", name: "Dattebayo", repo: "dattebayo", cover: dattebayoCover, icon: Code2,
     kind: ["API REST", "REST API"],
-    image: ["Diagrama dos recursos conectados da API Dattebayo", "Diagram of connected API resources in Dattebayo"],
+    image: ["Documentação Swagger da API Dattébayo com rotas de ninjas e um exemplo de resposta para Naruto", "Dattébayo Swagger documentation showing ninja endpoints and a sample response for Naruto"],
     text: ["Uma API de Naruto que conecta vilas, clãs e ninjas. Os 20 endpoints podem ser explorados na documentação interativa via Swagger.", "A Naruto API connecting villages, clans and ninja. All 20 endpoints can be explored in the interactive Swagger docs."],
     tools: ["nodejs", "express", "mongo", "mongoose", "swagger"],
   },
   {
     id: "all-count", name: "All Count", repo: "All-Count", cover: allCountCover, icon: Gamepad2,
     kind: ["Jogo educativo", "Educational game"],
-    image: ["Interface original do jogo educativo All Count", "Original interface of the educational game All Count"],
+    image: ["Telas do All Count com uma cesta de maçãs para contar e um desafio de reconhecer frutas", "All Count screens with an apple-counting activity and a fruit identification challenge"],
     text: ["Jogo de matemática feito para alunos da APAE. Atividades de contagem e memória com botões grandes, contraste e apoio por voz.", "A math game made for APAE students. Counting and memory activities use large buttons, contrast and voice support."],
     tools: ["godot"],
   },
@@ -55,7 +55,7 @@ export function Projects({ ui }: { ui: PortfolioUI }) {
       </header>
       <article className="work-feature" data-reveal>
         <a href="#sentra" className="work-visual" aria-label={ui.t("Abrir case S.E.N.T.R.A.", "Open the S.E.N.T.R.A. case study")}>
-          <img src={sentraCover} width="1120" height="640" loading="lazy" decoding="async" alt={ui.t("Ilustração do mapa e do fluxo de manutenção do S.E.N.T.R.A.", "Illustration of the S.E.N.T.R.A. map and maintenance flow")} />
+          <img src={sentraCover} width="1672" height="941" loading="lazy" decoding="async" alt={ui.t("Central de operações do S.E.N.T.R.A. com mapa, alertas e inventário de equipamentos", "S.E.N.T.R.A. operations dashboard with a map, alerts and an equipment inventory")} />
           <span className="work-visual-arrow" aria-hidden="true"><ArrowUpRight size={23} /></span>
         </a>
         <div className="work-copy">
@@ -73,7 +73,7 @@ export function Projects({ ui }: { ui: PortfolioUI }) {
         {projects.map(({ id, name, repo, cover, icon: Icon, kind, image, text, tools }) => (
           <article className="work-card" key={id} data-project={id} data-reveal>
             <a href={`https://github.com/yBreno/${repo}`} className="work-visual" target="_blank" rel="noopener" aria-label={`${name} · GitHub`}>
-              <img src={cover} width="1120" height="640" alt={ui.t(image[0], image[1])} loading="lazy" decoding="async" />
+              <img src={cover} width="1672" height="941" alt={ui.t(image[0], image[1])} loading="lazy" decoding="async" />
               <span className="work-visual-arrow" aria-hidden="true"><ArrowUpRight size={21} /></span>
             </a>
             <div className="work-copy">

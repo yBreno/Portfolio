@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowDownToLine, ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, ArrowUpRight } from "lucide-react";
 import type { PortfolioUI } from "../portfolio";
 import { SectionMark } from "./SectionMark";
 
@@ -40,10 +40,6 @@ export function Hero({ ui }: { ui: PortfolioUI }) {
         </div>
       </div>
       <div className="hero-art" data-calibrated={ui.calibrated}>
-        <div className="hero-instrument-header">
-          <span><Code2 size={16} aria-hidden="true" /> oficina.ts</span>
-          <span className="hero-instrument-light" aria-hidden="true" />
-        </div>
         <button
           className="dial-control"
           type="button"
@@ -78,12 +74,6 @@ export function Hero({ ui }: { ui: PortfolioUI }) {
         >
           {ui.calibrated ? ui.t("Mostrador calibrado", "Dial calibrated") : ""}
         </span>
-        <pre className="hero-code" aria-hidden="true"><code>
-          <span>const</span>{" oficina = {\n"}
-          {"  foco: "}<em>'back-end'</em>{",\n"}
-          {"  explorando: "}<em>'interfaces'</em>{",\n"}
-          {"  calibrado: "}<strong>{ui.calibrated ? "true" : "false"}</strong>{"\n}"}
-        </code></pre>
       </div>
       <a href="#breno-about" className="hero-explore">
         <span><ArrowDown size={16} aria-hidden="true" /></span>

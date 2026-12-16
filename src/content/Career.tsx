@@ -15,10 +15,14 @@ const certificates = [
     issuer: "EF SET · 75/100",
     url: "https://cert.efset.org/pt/acZABp",
   },
+  {
+    title: ["Formação .NET", ".NET training"],
+    issuer: "DIO · 93 h",
+    url: "https://www.dio.me/certificate/0FVIPWVP/share",
+  },
 ] as const;
 
 const courses = [
-  { title: ["Formação .NET", ".NET training"], institution: "DIO", hours: 93, finished: true },
   { title: ["Inteligência Artificial Generativa", "Generative Artificial Intelligence"], institution: "SENAI", hours: 40, finished: true },
   { title: ["React do Zero a Maestria", "React do Zero a Maestria"], institution: "Udemy", hours: 36, finished: false },
 ] as const;

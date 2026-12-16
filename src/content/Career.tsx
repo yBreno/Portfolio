@@ -4,6 +4,19 @@ import type { PortfolioUI } from "../portfolio";
 
 import { DegreeMap } from "./DegreeMap";
 
+const certificates = [
+  {
+    title: ["Claude Code 101", "Claude Code 101"],
+    issuer: "Claude Academy",
+    url: "https://academy.claude.com/verify/7d9646776f37d41578cb9c43cf8541dc",
+  },
+  {
+    title: ["Inglês C2 — Domínio pleno", "English C2 — Proficient"],
+    issuer: "EF SET · 75/100",
+    url: "https://cert.efset.org/pt/acZABp",
+  },
+] as const;
+
 const courses = [
   { title: ["Formação .NET", ".NET training"], institution: "DIO", hours: 93, finished: true },
   { title: ["Inteligência Artificial Generativa", "Generative Artificial Intelligence"], institution: "SENAI", hours: 40, finished: true },
@@ -113,15 +126,27 @@ export function Credentials({ ui }: { ui: PortfolioUI }) {
     <section className="credentials-section home-shell" id="certificacoes" aria-labelledby="credentials-title">
       <header className="home-section-heading" data-reveal>
         <div>
-          <p className="home-kicker"><Award size={15} /> {ui.t("Certificações & cursos", "Certifications & courses")}</p>
+          <p className="home-kicker"><Award size={15} /> {ui.t("Formação e certificações", "Education and certifications")}</p>
           <h2 id="credentials-title">{ui.t("O que estou aprendendo.", "What I’m learning.")}</h2>
         </div>
       </header>
       <div className="credentials-grid">
         <DegreeProgress ui={ui} />
         <div className="course-list" data-reveal>
-          <h3><GraduationCap size={21} /> {ui.t("Cursos", "Courses")}</h3>
+          <h3><GraduationCap size={21} /> {ui.t("Certificações", "Certifications")}</h3>
           <ul>
+            {certificates.map(({ title, issuer, url }) => (
+              <li key={url}>
+                <div>
+                  <strong>{ui.t(title[0], title[1])}</strong>
+                  <span>{issuer}</span>
+                </div>
+                <a className="course-status" data-finished="true" href={url} target="_blank" rel="noopener noreferrer"
+                  aria-label={ui.t(`Ver certificado de ${title[0]}`, `View certificate for ${title[1]}`)}>
+                  {ui.t("Ver certificado", "View certificate")} ↗
+                </a>
+              </li>
+            ))}
             {courses.map(({title, institution, hours, finished}) => (
               <li key={title[0]}>
                 <div>

@@ -20,10 +20,14 @@ const certificates = [
     issuer: "DIO · 93 h",
     url: "https://www.dio.me/certificate/0FVIPWVP/share",
   },
+  {
+    title: ["Inteligência Artificial Generativa", "Generative Artificial Intelligence"],
+    issuer: "SENAI · 40 h",
+    url: "https://www.sp.senai.br/consulta-certificado?qrcode=92826122072/15744947",
+  },
 ] as const;
 
 const courses = [
-  { title: ["Inteligência Artificial Generativa", "Generative Artificial Intelligence"], institution: "SENAI", hours: 40, finished: true },
   { title: ["React do Zero a Maestria", "React do Zero a Maestria"], institution: "Udemy", hours: 36, finished: false },
 ] as const;
 

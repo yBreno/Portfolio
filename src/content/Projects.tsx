@@ -64,7 +64,7 @@ export function Projects({ ui }: { ui: PortfolioUI }) {
           <p>{ui.t("Nossa equipe ligou inventário urbano, mapas e análise de risco pra transformar falhas de radar em manutenção planejada.", "Our team connected urban inventory, maps and risk analysis to turn radar faults into planned maintenance.")}</p>
           <TechnologyIcons items={["aspnet", "react", "sqlserver", "azure", "jwt"]} />
           <div className="work-actions">
-            <a className="solid" href="#sentra">{ui.t("Explorar o case", "Explore the case")} <ArrowRight size={16} /></a>
+            <a className="solid sentra-cta" href="#sentra" aria-label={ui.t("CLICA AQUI! Abrir case S.E.N.T.R.A.", "CLICK HERE! Open S.E.N.T.R.A. case study")}>{ui.t("CLICA AQUI!", "CLICK HERE!")} <ArrowRight size={16} /></a>
             <a className="work-repo" href="https://github.com/yBreno/S.E.N.T.R.A" target="_blank" rel="noopener">GitHub <ArrowUpRight size={14} /></a>
           </div>
         </div>
